@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semarak Ramadhan Purwakarta - All Features</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nu-green': '#009900',
+                        'deep-green': '#064e3b',
+                        'accent-gold': '#fbbf24',
+                    },
+                    fontFamily: {
+                        'body': ['Outfit', 'sans-serif'],
+                        'arabic': ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Optimasi: Gradient CSS Ringan */
+        body {
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+            color: #1a2e05;
+        }
+        
+        /* Glass Effect Ringan */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Navigasi Sticky */
+        .nav-sticky {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        /* Animasi Muncul Halus */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi Tasbih */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 153, 0, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 153, 0, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 153, 0, 0); }
+        }
+        .tasbih-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="font-body">
+
+    <nav class="fixed w-full z-50 nav-sticky transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-moon text-xl text-nu-green"></i>
+                <div>
+                    <h1 class="text-lg font-bold text-deep-green leading-none">RAMADHAN</h1>
+                    <p class="text-[10px] text-nu-green tracking-widest uppercase">Purwakarta</p>
+                </div>
+            </div>
+            
+            <a href="https://edracode.github.io/EdraLink.github.io/" target="_blank" class="px-3 py-1 bg-nu-green/10 text-nu-green rounded-md text-xs font-bold hover:bg-nu-green hover:text-white transition">
+                By Edra <i class="fas fa-external-link-alt ml-1"></i>
+            </a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen pt-24 pb-10 flex flex-col items-center justify-center px-4 relative overflow-hidden bg-green-50/30">
+        
+        <div class="text-center mb-10 reveal">
+            <span class="text-nu-green font-bold tracking-widest text-xs uppercase block mb-2">Marhaban Ya Ramadhan</span>
+            <h1 class="text-4xl md:text-6xl font-arabic font-bold text-deep-green mb-4">
+                Ramadhan & Idul Fitri
+            </h1>
+            <p class="text-gray-600 text-sm md:text-base italic">"Menyongsong bulan suci, menanti hari kemenangan."</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl reveal">
+            
+            <div class="bg-white rounded-2xl p-5 shadow-lg border-t-4 border-nu-green relative overflow-hidden group hover:scale-[1.02] transition">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-800"><i class="fas fa-kaaba text-nu-green mr-2"></i>Menuju Ramadhan</h3>
+                    <span class="text-[10px] bg-green-100 text-green-800 px-2 py-1 rounded-full">18 Feb 2026</span>
+                </div>
+                <div id="countdown-ramadhan" class="text-center bg-gray-50 rounded-lg py-3">Loading...</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-lg border-t-4 border-accent-gold relative overflow-hidden group hover:scale-[1.02] transition">
+                 <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-800"><i class="fas fa-mosque text-accent-gold mr-2"></i>Menuju Idul Fitri</h3>
+                    <span class="text-[10px] bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">20 Mar 2026</span>
+                </div>
+                <div id="countdown-lebaran" class="text-center bg-gray-50 rounded-lg py-3">Loading...</div>
+            </div>
+
+        </div>
+
+        <div class="mt-8 animate-bounce text-gray-400">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="tasbih" class="py-16 bg-white relative">
+        <div class="container mx-auto px-4 text-center reveal">
+            <div class="max-w-md mx-auto bg-gradient-to-br from-green-50 to-white rounded-3xl p-8 shadow-xl border border-green-100">
+                <i class="fas fa-fingerprint text-4xl text-nu-green mb-4 opacity-80"></i>
+                <h2 class="text-2xl font-bold text-deep-green mb-2">Tasbih Digital</h2>
+                <p class="text-gray-500 text-sm mb-8">Basahi lisan dengan dzikir dimanapun Anda berada.</p>
+
+                <div class="relative w-40 h-40 mx-auto mb-8 flex items-center justify-center bg-white rounded-full shadow-[inset_0_2px_10px_rgba(0,0,0,0.1)] border-4 border-nu-green/20">
+                    <span id="tasbih-count" class="text-6xl font-mono font-bold text-deep-green select-none">0</span>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <button onclick="countTasbih()" class="tasbih-btn w-full py-4 bg-nu-green text-white rounded-xl text-xl font-bold shadow-lg hover:bg-deep-green transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fas fa-plus-circle"></i> Tekan Dzikir
+                    </button>
+                    
+                    <button onclick="resetTasbih()" class="w-full py-2 text-gray-400 hover:text-red-500 text-sm transition flex items-center justify-center gap-1">
+                        <i class="fas fa-redo"></i> Reset Hitungan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-deep-green text-white">
+        <div class="container mx-auto px-4 text-center reveal">
+            <i class="fas fa-quote-left text-3xl text-green-300 mb-4 opacity-50"></i>
+            <h2 class="text-xl md:text-2xl font-arabic leading-relaxed max-w-2xl mx-auto italic">
+                "Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala dari Allah, niscaya diampuni dosa-dosanya yang telah lalu."
+            </h2>
+            <p class="text-accent-gold font-bold mt-4 text-sm">- H.R. Bukhari & Muslim</p>
+        </div>
+    </section>
+
+    <section id="jadwal" class="py-16 bg-green-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-deep-green mb-2 reveal">Jadwal Imsakiyah</h2>
+            <p class="text-gray-500 mb-6 reveal">Purwakarta & Sekitarnya</p>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden reveal">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50 text-gray-600 border-b">
+                            <tr>
+                                <th class="p-3 text-left">Hari</th>
+                                <th class="p-3">Imsak</th>
+                                <th class="p-3">Subuh</th>
+                                <th class="p-3 font-bold text-nu-green">Maghrib</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-center md:text-left">
+                            <tr><td class="p-3 text-left">1 Ramadhan</td><td class="p-3">04:28</td><td class="p-3">04:38</td><td class="p-3 font-bold text-nu-green">18:15</td></tr>
+                            <tr><td class="p-3 text-left">2 Ramadhan</td><td class="p-3">04:28</td><td class="p-3">04:38</td><td class="p-3 font-bold text-nu-green">18:15</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="p-6 bg-green-50/50 border-t border-green-100">
+                    <a href="https://jadwalsholat.nu.or.id/" target="_blank" class="block w-full py-3 bg-white border border-nu-green text-nu-green rounded-lg font-bold hover:bg-nu-green hover:text-white transition shadow-sm">
+                        <i class="fas fa-calendar-alt mr-2"></i> Lihat Jadwal Lengkap (NU Online)
+                    </a>
+                    <p class="text-xs text-gray-400 mt-2">*Data akurat merujuk pada website resmi NU.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.instagram.com/edra.m.r?igsh=b2d0ejJkdTUxNGh1" target="_blank" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-nu-green hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@.edmsr?_r=1&_t=ZS-9412UXnyeST" target="_blank" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-nu-green hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                <a href="https://edracode.github.io/EdraLink.github.io/" target="_blank" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-nu-green hover:text-white transition"><i class="fas fa-link"></i></a>
+            </div>
+            <p class="text-sm text-gray-600">© 2026 <span class="font-bold text-nu-green">Edra Muhammad Syauqi Ramadhan</span>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. DUAL COUNTDOWN LOGIC ---
+        // Setting Waktu (Feb 18, 2026 adalah HARI INI berdasarkan konteks)
+        const ramadhanDate = new Date("Feb 18, 2026 18:00:00").getTime();
+        const lebaranDate = new Date("Mar 20, 2026 00:00:00").getTime();
+
+        function updateCountdowns() {
+            const now = new Date().getTime();
+
+            // Render Ramadhan
+            renderTimer(ramadhanDate - now, "countdown-ramadhan", "Selamat Menunaikan Ibadah Puasa");
+            
+            // Render Lebaran
+            renderTimer(lebaranDate - now, "countdown-lebaran", "Selamat Hari Raya Idul Fitri");
+        }
+
+        function renderTimer(distance, elementId, finalMsg) {
+            const el = document.getElementById(elementId);
+            
+            if (distance < 0) {
+                // Jika waktu sudah lewat (seperti hari ini tgl 18), tampilkan pesan
+                el.innerHTML = `<div class="font-bold text-nu-green animate-pulse">${finalMsg}</div>`;
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Tampilan Angka Grid
+            el.innerHTML = `
+                <div class="flex justify-center gap-3 md:gap-6 text-center">
+                    <div><div class="text-2xl font-bold text-gray-800">${days}</div><div class="text-[10px] text-gray-400 uppercase">Hari</div></div>
+                    <div><div class="text-2xl font-bold text-gray-800">${hours}</div><div class="text-[10px] text-gray-400 uppercase">Jam</div></div>
+                    <div><div class="text-2xl font-bold text-gray-800">${minutes}</div><div class="text-[10px] text-gray-400 uppercase">Mnt</div></div>
+                    <div><div class="text-2xl font-bold text-gray-800 w-8">${seconds}</div><div class="text-[10px] text-gray-400 uppercase">Dtk</div></div>
+                </div>
+            `;
+        }
+        setInterval(updateCountdowns, 1000);
+        updateCountdowns();
+
+        // --- 2. TASBIH LOGIC ---
+        let count = 0;
+        const tasbihDisplay = document.getElementById('tasbih-count');
+        
+        function countTasbih() {
+            count++;
+            tasbihDisplay.innerText = count;
+            
+            // Efek Getar di HP (Haptic) jika didukung
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        function resetTasbih() {
+            if(confirm("Reset hitungan tasbih ke 0?")) {
+                count = 0;
+                tasbihDisplay.innerText = "0";
+            }
+        }
+
+        // --- 3. SCROLL REVEAL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
